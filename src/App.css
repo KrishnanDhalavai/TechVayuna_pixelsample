@@ -1,0 +1,216 @@
+.app-root {
+  position: relative;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+}
+
+.scroll-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-container > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Progressive bg per section — twilight blues / warm dark tones (inspired by MC nightscape gradient) */
+.scroll-container > section:nth-child(1) { background: #0c0a14; }
+
+/* Non-story sections: subtle ground line + MC village silhouette hint */
+.scroll-container > section#about {
+  background:
+    linear-gradient(0deg, rgba(50,35,25,0.3) 0%, transparent 8%),
+    radial-gradient(ellipse at 50% 95%, #1a1222 0%, #100c1a 50%, #0c0a14 100%);
+}
+.scroll-container > section#members {
+  background:
+    linear-gradient(0deg, rgba(40,28,20,0.25) 0%, transparent 6%),
+    radial-gradient(ellipse at 30% 90%, #181020 0%, #0e0a18 50%, #0c0a14 100%);
+}
+.scroll-container > section#achievements {
+  background:
+    linear-gradient(0deg, rgba(55,35,20,0.2) 0%, transparent 8%),
+    radial-gradient(ellipse at 70% 90%, #1c1424 0%, #120e1c 50%, #0c0a14 100%);
+}
+.scroll-container > section#events {
+  background:
+    linear-gradient(0deg, rgba(45,30,18,0.25) 0%, transparent 6%),
+    radial-gradient(ellipse at 50% 85%, #1e1628 0%, #100c1a 50%, #0c0a14 100%);
+}
+.scroll-container > section#flashcards {
+  background:
+    linear-gradient(0deg, rgba(50,30,22,0.2) 0%, transparent 8%),
+    radial-gradient(ellipse at 50% 90%, #201828 0%, #120e1c 50%, #0c0a14 100%);
+}
+.scroll-container > section#contact {
+  background:
+    linear-gradient(0deg, rgba(70,30,20,0.3) 0%, transparent 10%),
+    radial-gradient(ellipse at 50% 100%, #4a1828 0%, #201020 50%, #0e0a16 100%);
+}
+
+/* Ember particles */
+.embers { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.ember {
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,80,0,.9) 0%, transparent 70%);
+  opacity:0;
+  animation: ember-rise var(--dur,6s) ease-in infinite;
+  animation-delay: var(--delay,0s);
+  bottom:-10px;
+}
+
+/* Section inner layout */
+.section-inner {
+  position: relative; z-index: 2;
+  height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 5rem 2rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+/* Section heading */
+.sec-label {
+  font-size: .45rem;
+  letter-spacing: .25em;
+  color: rgba(255,130,80,.65);
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+.sec-title {
+  font-size: clamp(.9rem, 2.2vw, 1.5rem);
+  color: #ff5555;
+  text-align: center;
+  text-shadow: var(--glow);
+  position: relative;
+  padding-bottom: 14px;
+}
+.sec-title::after {
+  content:'';
+  display:block;
+  position:absolute; bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:80%; height:2px;
+  background:linear-gradient(90deg,transparent,#9b1111,transparent);
+}
+
+/* MC card */
+.mc-card {
+  background: #181018;
+  border: 2px solid #6c1010;
+  padding: 20px 24px;
+  position: relative;
+  box-shadow: inset 0 0 16px rgba(139,0,0,.12), 0 0 10px rgba(139,0,0,.2);
+  font-size: .55rem;
+  line-height: 2;
+  color: #dd8888;
+}
+.mc-card::before {
+  content:''; position:absolute; top:2px; left:4px; right:4px; height:1px;
+  background:rgba(255,80,80,.25);
+}
+
+/* Pixel button */
+.pixel-btn {
+  font-family: var(--mc);
+  font-size: .6rem;
+  background: transparent;
+  border: 2px solid #dd3333;
+  color: #ff5555;
+  padding: 12px 28px;
+  cursor: pointer;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: all .2s;
+}
+.pixel-btn:hover {
+  background: #9b1111;
+  color: #fff;
+  box-shadow: var(--glow-hot);
+}
+.pixel-btn.hot {
+  border-color: #ff7722;
+  color: #ffbb55;
+}
+.pixel-btn.hot:hover {
+  background: #cc5500;
+  box-shadow: 0 0 12px #ff6600, 0 0 32px #8b3300;
+}
+
+/* ─── Story section progressive backgrounds (twilight palette) ─── */
+.scroll-container > section#story-1 {
+  background: radial-gradient(ellipse at 50% 80%, #181228 0%, #0e0a1a 60%, #0a0812 100%);
+}
+.scroll-container > section#story-2 {
+  background: radial-gradient(ellipse at 50% 50%, #2a1830 0%, #1a0e22 40%, #0e0a16 100%);
+}
+.scroll-container > section#story-3 {
+  background: radial-gradient(ellipse at 50% 30%, #2a1418 0%, #1c0e14 50%, #0e0a14 100%);
+}
+.scroll-container > section#story-4 {
+  background: radial-gradient(ellipse at 50% 60%, #3a2010 0%, #1e1208 50%, #0e0a14 100%);
+}
+
+/* ─── 3D Block Rotation ─── */
+@keyframes block-rotate {
+  0%   { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* ─── Block Float (gentle bobbing) ─── */
+@keyframes block-float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-15px); }
+}
+
+/* ─── Nether Portal Swirl ─── */
+@keyframes nether-swirl {
+  0%, 100% {
+    box-shadow: inset 0 0 40px rgba(150,0,200,0.4), 0 0 60px rgba(150,0,200,0.2);
+    transform: translate(-50%, -50%) scaleX(1);
+  }
+  50% {
+    box-shadow: inset 0 0 60px rgba(200,0,255,0.5), 0 0 80px rgba(200,0,255,0.3);
+    transform: translate(-50%, -50%) scaleX(1.03);
+  }
+}
+
+/* ─── Portal Strip Animation ─── */
+@keyframes portal-strip {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%      { opacity: 0.7; transform: translateY(-10px); }
+}
+
+/* ─── Redstone Pulse ─── */
+@keyframes redstone-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.8; }
+}
+
+/* ─── Rain Fall ─── */
+@keyframes rain-fall {
+  0%   { transform: translateY(-30px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* ─── Logo Pulse ─── */
+@keyframes logo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(255,80,0,.8)) drop-shadow(0 0 60px rgba(180,0,0,.5)) brightness(1.1);
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(255,120,0,.9)) drop-shadow(0 0 80px rgba(220,30,0,.6)) brightness(1.2);
+  }
+}

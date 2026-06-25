@@ -1,0 +1,76 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  background: #0c0a14;
+  color: #f0ece6;
+  font-family: 'Press Start 2P', monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection { background: rgba(180,30,30,.45); color:#fff; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0e0a16; }
+::-webkit-scrollbar-thumb { background: #7b1818; border-radius: 2px; }
+
+:root {
+  --mc:        'Press Start 2P', monospace;
+  --bg:        #0c0a14;
+  --bg2:       #141020;
+  --bg3:       #1c1628;
+  --rs-900:    #1a0810;
+  --rs-800:    #2d0c14;
+  --rs-700:    #5c1818;
+  --rs-600:    #8b1818;
+  --rs-500:    #b22222;
+  --rs-400:    #cc3333;
+  --rs-300:    #e04444;
+  --rs-200:    #ff5555;
+  --rs-100:    #ff8888;
+  --orange:    #ff7722;
+  --gold:      #ffbb22;
+  --glow:      0 0 8px #b22222, 0 0 24px #5c1818;
+  --glow-hot:  0 0 12px #ff5500, 0 0 36px #8b1818;
+}
+
+/* Redstone ore grid bg */
+body {
+  background-image:
+    linear-gradient(rgba(139,20,20,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,20,20,.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes mc-blink   { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes float-y    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes glow-pulse { 0%,100%{text-shadow:var(--glow)} 50%{text-shadow:var(--glow-hot)} }
+@keyframes slide-up   { from{transform:translateY(28px);opacity:0} to{transform:none;opacity:1} }
+@keyframes slide-left { from{transform:translateX(-28px);opacity:0} to{transform:none;opacity:1} }
+@keyframes ember-rise {
+  0%   { transform:translateY(0) translateX(0) scale(1); opacity:0; }
+  10%  { opacity:.9; }
+  80%  { opacity:.35; }
+  100% { transform:translateY(-88vh) translateX(var(--drift,20px)) scale(.25); opacity:0; }
+}
+@keyframes toast-in   { from{transform:translateX(120%);opacity:0} to{transform:none;opacity:1} }
+@keyframes flip-card  { from{transform:rotateY(0)} to{transform:rotateY(180deg)} }
+
+/* Logo pulse animation for hero */
+@keyframes logo-pulse {
+  0%,100% { filter: drop-shadow(0 0 18px rgba(255,80,0,.7)) drop-shadow(0 0 50px rgba(180,0,0,.4)) brightness(1.1); }
+  50%     { filter: drop-shadow(0 0 28px rgba(255,100,0,.9)) drop-shadow(0 0 70px rgba(220,0,0,.6)) brightness(1.2); }
+}
+
+/* Twinkle animation for particle stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Placeholder styling */
+input::placeholder,
+textarea::placeholder {
+  color: #776;
+}
