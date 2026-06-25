@@ -139,7 +139,7 @@
   box-shadow: var(--glow-hot);
 }
 .pixel-btn.hot {
-  border-color: #ff7722;
+  border-color: #040200;
   color: #ffbb55;
 }
 .pixel-btn.hot:hover {
